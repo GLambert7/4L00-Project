@@ -19982,10 +19982,26 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6150867424655640834, guid: 9b0be69f9d3538445aa68fc8ed992651, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 12ba84734e5735848b4587a4165c7f27, type: 2}
     - target: {fileID: 6286107509197378305, guid: 9b0be69f9d3538445aa68fc8ed992651, type: 3}
       propertyPath: m_Name
       value: Missie
       objectReference: {fileID: 0}
+    - target: {fileID: 8560205405034745395, guid: 9b0be69f9d3538445aa68fc8ed992651, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 12ba84734e5735848b4587a4165c7f27, type: 2}
+    - target: {fileID: 8773408487849798764, guid: 9b0be69f9d3538445aa68fc8ed992651, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 12ba84734e5735848b4587a4165c7f27, type: 2}
+    - target: {fileID: 9135293922623721682, guid: 9b0be69f9d3538445aa68fc8ed992651, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 12ba84734e5735848b4587a4165c7f27, type: 2}
     - target: {fileID: 9142535866059068724, guid: 9b0be69f9d3538445aa68fc8ed992651, type: 3}
       propertyPath: m_LocalPosition.x
       value: 69.99

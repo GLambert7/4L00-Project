@@ -7485,11 +7485,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4edcee6f90d238f4ab77e8771a7760bc, type: 3}
---- !u!135 &387545314 stripped
-SphereCollider:
-  m_CorrespondingSourceObject: {fileID: 3304886326709385834, guid: 4edcee6f90d238f4ab77e8771a7760bc, type: 3}
-  m_PrefabInstance: {fileID: 387545313}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &408669851 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -391268320553695201, guid: 28c03d7ad94474c4f9d755c494668c50, type: 3}
@@ -20048,9 +20043,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6286107509197378305, guid: 9b0be69f9d3538445aa68fc8ed992651, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1976621554}
-    - targetCorrespondingSourceObject: {fileID: 6286107509197378305, guid: 9b0be69f9d3538445aa68fc8ed992651, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1976621553}
     - targetCorrespondingSourceObject: {fileID: 8387531415934695023, guid: 9b0be69f9d3538445aa68fc8ed992651, type: 3}
       insertIndex: -1
@@ -20087,40 +20079,6 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 5.746081
   m_Center: {x: 0.1765766, y: 0.31449318, z: -1.7014305e-10}
---- !u!114 &1976621554
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1976621551}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f324b585a8df50044ae0b528b1137d8e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueInteract
-  interactableByDolphin: 0
-  interactableByOctopus: 0
-  interactableByEel: 0
-  interactableByPlayer: 1
-  interactableRange: 6
-  _inputHandler: {fileID: 0}
-  interactionArea: {fileID: 387545314}
-  PlayerRef: {fileID: 0}
-  cantUseSound: {fileID: 0}
-  useSound: {fileID: 0}
-  useSoundDolphin: {fileID: 0}
-  useSoundOctopus: {fileID: 0}
-  useSoundEel: {fileID: 0}
-  dolphinPrefab: {fileID: 0}
-  octopusPrefab: {fileID: 0}
-  eelPrefab: {fileID: 0}
-  dolphinSpawnPoint: {fileID: 0}
-  octopusSpawnPoint: {fileID: 0}
-  eelSpawnPoint: {fileID: 0}
-  canInteract: 0
-  hasInteracted: 0
-  dialogueBox: {fileID: 0}
 --- !u!136 &1976621555
 CapsuleCollider:
   m_ObjectHideFlags: 0

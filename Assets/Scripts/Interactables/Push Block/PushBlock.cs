@@ -1,6 +1,7 @@
 using System;
 using System.Drawing;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class PushBlock : BaseInteractable
 {
@@ -73,17 +74,23 @@ public class PushBlock : BaseInteractable
 
 
     //Non-Inspector Variables
-    // "What do all of these variables do?" "Don't worry about it kitten." "Okay, yay!"
 
     private bool isMoving = false;
     public bool IsMoving => isMoving;
     private bool interactable = true;
     private Transform startPoint;
     private Transform endPoint;
+     
+    public enum Direction
+    {
+        North,
+        South,
+        East,
+        West,
+        Null
+    }
+    public Direction lastDirectionPushed;
 
-    // Change to ENUM
-    private int lastDirectionPushed = 0;
-    
     private float timeElapsed = 0f;
 
     // Stored Positions for move
@@ -176,7 +183,7 @@ public class PushBlock : BaseInteractable
 
         // Lerp block from set start point to set end point DISABLE WHEN WE'RE IN A CURRENT
            
-        transform.position = Vector3.Lerp(startPoint.position, endPoint.position, t);
+        transform.position = Vector3.MoveTowards(startPoint.position, endPoint.position, t);
 
         if (transform.position == endPoint.position) t = 1f;
             
@@ -287,124 +294,53 @@ public class PushBlock : BaseInteractable
     public void iceSlide()
     {
 
-        if (lastDirectionPushed == 1) // North
+        if (lastDirectionPushed == Direction.North) // North
         {
-            boxCastChecker(Vector3.forward, ref northHit); // North Check
-            if (northHit != null)
-            {
-                endPoint = northHit.transform;
-                isMoving = true;
-            }
-            else 
-            {
-                Debug.Log("Ice Slide stopped");
-                reboundActive = true;
-                FallCheck();
-                if (!floorDetected)
-                {
-                    PostMoveReset();
-                }
-                else if (rebound && reboundActive && !reboundInProgress)
-                {
-                    Rebound();
-                }
-                else if (bigBlock)
-                {
-                    limiter.DolphinInteract();
-                }
-                    return; 
-            }
+            IceSlideHelper(Vector3.forward, ref northHit);
         }
-        else if (lastDirectionPushed == 2) // South
+        else if (lastDirectionPushed == Direction.South) // South
         {
-            boxCastChecker(Vector3.back, ref southHit); // South Check
-            if (southHit != null)
-            {
-                endPoint = southHit.transform;
-                isMoving = true;
-            }
-            else
-            {
-                Debug.Log("Ice Slide stopped");
-                reboundActive = true;
-
-                FallCheck();
-                if (!floorDetected)
-                {
-                    PostMoveReset();
-                }
-                else if (rebound && reboundActive && !reboundInProgress)
-                {
-                    Rebound();
-                }
-                else if (bigBlock)
-                {
-                    limiter.DolphinInteract();
-                }
-                    return;
-            }
-
+            IceSlideHelper(Vector3.back, ref southHit);
         }
-        else if (lastDirectionPushed == 3) // East
+        else if (lastDirectionPushed == Direction.East) // East
         {
-            boxCastChecker(Vector3.right, ref eastHit); // East Check
-            if (eastHit != null)
-            {
-                endPoint = eastHit.transform;
-                isMoving = true;
-            }
-            else
-            {
-                Debug.Log("Ice Slide stopped");
-                reboundActive = true;
-                FallCheck();
-                if (!floorDetected)
-                {
-                    PostMoveReset();
-                }
-                else if (rebound && reboundActive && !reboundInProgress)
-                {
-                    Rebound();
-                }
-                else if (bigBlock)
-                {
-                    limiter.DolphinInteract();
-                }
-                    return;
-            }
-
+            IceSlideHelper(Vector3.right, ref eastHit);
         }
-        else if (lastDirectionPushed == 4) // West
+        else if (lastDirectionPushed == Direction.West) // West
         {
-            boxCastChecker(Vector3.left, ref westHit); // West Check
-            if (westHit != null)
-            {
-                endPoint = westHit.transform;
-                isMoving = true;
-            }
-            else
-            {
-                Debug.Log("Ice Slide stopped");
-                reboundActive = true;
-                FallCheck();
-                if (!floorDetected)
-                {
-                    PostMoveReset();
-                }
-                else if (rebound && reboundActive && !reboundInProgress)
-                {
-                    Rebound();
-                }else if (bigBlock)
-                {
-                    limiter.DolphinInteract();
-                }
-                    return;
-            }
-
+            IceSlideHelper(Vector3.left, ref westHit);
         }
 
         Debug.Log("Ice Slide Succeeded");
+    }
 
+    public void IceSlideHelper(Vector3 BCCDirection, ref GameObject hit)
+    {
+        boxCastChecker(BCCDirection, ref hit);
+        if (hit != null)
+        {
+            endPoint = hit.transform;
+            isMoving = true;
+        }
+        else
+        {
+            Debug.Log("Ice Slide stopped");
+            reboundActive = true;
+            FallCheck();
+            if (!floorDetected)
+            {
+                PostMoveReset();
+            }
+            else if (rebound && reboundActive && !reboundInProgress)
+            {
+                Rebound();
+            }
+            else if (bigBlock)
+            {
+                limiter.DolphinInteract();
+            }
+            return;
+        }
     }
 
     public void Rebound()
@@ -412,32 +348,32 @@ public class PushBlock : BaseInteractable
         if (!reboundActive) return;
         reboundActive = false;
         reboundInProgress = true;
-        if (lastDirectionPushed == 1) // North
+        if (lastDirectionPushed == Direction.North) // North
         {
             boxCastChecker(Vector3.back, ref southHit); // South Check
             endPoint = southHit.transform;
-            lastDirectionPushed = 2;
+            lastDirectionPushed = Direction.South;
             isMoving = true;
         }
-        else if (lastDirectionPushed == 2) // South
+        else if (lastDirectionPushed == Direction.South) // South
         {
             boxCastChecker(Vector3.forward, ref northHit); // North Check
             endPoint = northHit.transform;
-            lastDirectionPushed = 1;
+            lastDirectionPushed = Direction.North;
             isMoving = true;
         }
-        else if (lastDirectionPushed == 3) // East
+        else if (lastDirectionPushed == Direction.East) // East
         {
             boxCastChecker(Vector3.right, ref eastHit); // East Check
             endPoint = westHit.transform;
-            lastDirectionPushed = 4;
+            lastDirectionPushed = Direction.West;
             isMoving = true;
         }
-        else if (lastDirectionPushed == 4) // West
+        else if (lastDirectionPushed == Direction.West) // West
         {
             boxCastChecker(Vector3.left, ref westHit); // West Check
             endPoint = eastHit.transform;
-            lastDirectionPushed = 3;
+            lastDirectionPushed = Direction.East;
             isMoving = true;
         }
     }
@@ -452,7 +388,7 @@ public class PushBlock : BaseInteractable
     }
 
     // You know how I said "Today is not that day"? I LIED
-    public void PushHandling(GameObject hit, int lastDir)
+    public void PushHandling(GameObject hit, Direction lastDir)
     {
         if (hit != null)
         {
@@ -494,13 +430,13 @@ public class PushBlock : BaseInteractable
                 {
                     // North push logic
                     Debug.Log("Pushing North");
-                    PushHandling(northHit, 1);
+                    PushHandling(northHit, Direction.North);
                 }
                 else
                 {
                     // South push logic
                     Debug.Log("Pushing South"); 
-                    PushHandling(southHit, 2);
+                    PushHandling(southHit, Direction.South);
                 }
             }
             else
@@ -510,13 +446,13 @@ public class PushBlock : BaseInteractable
                 {
                     // East push logic
                     Debug.Log("Pushing East");
-                    PushHandling(eastHit, 3);
+                    PushHandling(eastHit, Direction.East);
                 }
                 else
                 {
                     // West push logic
                     Debug.Log("Pushing West");
-                    PushHandling(westHit, 4);
+                    PushHandling(westHit, Direction.West);
                 }
             }
         }

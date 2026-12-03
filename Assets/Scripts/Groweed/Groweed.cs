@@ -10,7 +10,7 @@ public class Groweed : MonoBehaviour
     [Tooltip("The starting size of the plant")]
     [SerializeField] public float startingSize = 0.2f;
     [Tooltip("The maximum size the plant can grow to")]
-    [SerializeField] private float maxSize = 1f;
+    [SerializeField] public float maxSize = 1f;
     [Tooltip("The layer mask for detecting blocks above the plant")]
     [SerializeField] private LayerMask blockLayer;
 

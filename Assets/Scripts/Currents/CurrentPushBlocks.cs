@@ -18,8 +18,8 @@ public class CurrentPushBlocks : Current
             {
                 Vector3 difference = other.transform.position - currentArea.bounds.min;
                 if (script.inCurrentMovement) return;
-
-                script.PushHandling(pushedFromCurrentSpot, 0);
+                script.lastDirectionPushed = PushBlock.Direction.Null;
+                script.PushHandling(pushedFromCurrentSpot, script.lastDirectionPushed);
 
             }
         }

@@ -27,7 +27,7 @@ public class LiftableBlock : BaseInteractable
 
     private float holdTimer = 0f; // Timer to track how long the block has been held
 
-    private bool isLifted = false; // To track if the block is currently lifted
+    public bool IsLifted = false; // To track if the block is currently lifted
 
     private Vector3 targetPos;
 
@@ -58,7 +58,7 @@ public class LiftableBlock : BaseInteractable
 
     public void HandleLifting()
     {
-        if (isLifted)
+        if (IsLifted)
         {
             interactionArea.radius = 0.1f;
             targetHeight = liftedHeight;
@@ -84,7 +84,7 @@ public class LiftableBlock : BaseInteractable
 
     void TickTimer()
     {
-        if (isLifted)
+        if (IsLifted)
         {
             holdTimer += Time.deltaTime;
             if (holdTimer >= holdTime)
@@ -100,6 +100,6 @@ public class LiftableBlock : BaseInteractable
 
     void ToggleLift()
     {
-        isLifted = !isLifted;
+        IsLifted = !IsLifted;
     }
 }

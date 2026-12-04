@@ -12,6 +12,23 @@ public class Current : MonoBehaviour
     //this is so the current can start deactivated and appear when you "solve" the puzzle
     [Tooltip("Put the current gameobject here")]
     [SerializeField] private GameObject currentVisuals;
+    [SerializeField] private bool deactivateWhenBlockInPlace = false;
+    [SerializeField] private BlockChecker blockChecker;
+
+    public void Update()
+    {
+        if (deactivateWhenBlockInPlace && blockChecker != null)
+        {
+            if (blockChecker.blockFound)
+            {
+                isActive = false;
+                if (currentVisuals != null)
+                {
+                    currentVisuals.SetActive(false);
+                }
+            }
+        }
+    }
 
     public virtual void OnTriggerStay(Collider other)
     {

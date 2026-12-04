@@ -8470,6 +8470,8 @@ MonoBehaviour:
   affectedByCurrent: CurrentMoved
   isActive: 1
   currentVisuals: {fileID: 0}
+  deactivateWhenBlockInPlace: 1
+  blockChecker: {fileID: 986001342}
   pushedFromCurrentSpot: {fileID: 225299813}
 --- !u!1001 &550810931
 PrefabInstance:

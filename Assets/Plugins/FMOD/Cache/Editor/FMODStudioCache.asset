@@ -35,7 +35,7 @@ MonoBehaviour:
   Path: FMOD/Desktop/Char.bank
   Name: Char
   StudioPath: bank:/Char
-  lastModified: 639317435583898662
+  lastModified: 639319816899995813
   FileSizes: []
   Exists: 1
 --- !u!114 &-7512914473101068183
@@ -53,7 +53,7 @@ MonoBehaviour:
   Path: FMOD/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639317435584018899
+  lastModified: 639319816900200243
   FileSizes: []
   Exists: 1
 --- !u!114 &-7191178760119604447
@@ -369,7 +369,7 @@ MonoBehaviour:
   Path: FMOD/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639317435584039770
+  lastModified: 639319816900209687
   FileSizes:
   - Name: 
     Value: 1494
@@ -464,7 +464,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: -1785588884876074133}
   cacheVersion: 131861
-  cacheTime: 639317435584039770
+  cacheTime: 639319816900209687
   SerializableEventsDict:
   - key: event:/Char/Dash
     index: 0
@@ -853,7 +853,7 @@ MonoBehaviour:
   Path: FMOD/Desktop/MUSIC MAN.bank
   Name: MUSIC MAN
   StudioPath: bank:/MUSIC MAN
-  lastModified: 639317435583974153
+  lastModified: 639319816900150198
   FileSizes: []
   Exists: 1
 --- !u!114 &7133660726936602952

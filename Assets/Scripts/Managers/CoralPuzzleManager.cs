@@ -4,13 +4,16 @@ public class CoralPuzzleManager : MonoBehaviour
 {
     [SerializeField] private BlockChecker[] blockCheckLocations;
 
-    [SerializeField] private Current puzzleEndCurrent;
+    [SerializeField] private GameObject[] puzzleEndObjects;
 
     private bool puzzleComplete;
 
     private void Awake()
     {
-        puzzleEndCurrent.gameObject.SetActive(false);
+        foreach (GameObject obj in puzzleEndObjects)
+        {
+            obj.SetActive(false);
+        }
     }
     // Update is called once per frame
     void Update()
@@ -24,7 +27,10 @@ public class CoralPuzzleManager : MonoBehaviour
 
         if (puzzleComplete)
         {
-            puzzleEndCurrent.gameObject.SetActive(true);
+            foreach (GameObject obj in puzzleEndObjects)
+            {
+                obj.SetActive(true);
+            }
         }
     }
 }

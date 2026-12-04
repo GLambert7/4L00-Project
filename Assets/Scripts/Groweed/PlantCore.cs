@@ -26,9 +26,16 @@ public class PlantCore : BaseInteractable
     {
         base.EelInteract();
         Debug.Log("Eel Interact Called");
-        timeUntilReset = resetTimer;
-        RuntimeManager.PlayOneShot(coreSound, transform.position);
-        FlipAll();
+        if (timeUntilReset <= 0f)
+        {
+            timeUntilReset = resetTimer;
+            RuntimeManager.PlayOneShot(coreSound, transform.position);
+            FlipAll();
+        }
+        else
+        {
+            Debug.Log("PlantCore is on cooldown. Time remaining: " + timeUntilReset + " seconds.");
+        }
     }
 
     void TimerTick()

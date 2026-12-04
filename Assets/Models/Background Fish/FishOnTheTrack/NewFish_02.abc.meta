@@ -1,0 +1,63 @@
+fileFormatVersion: 2
+guid: 2b912688049e8e941b02d6d0078a06c5
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sphere_005/Sphere_005:000:Material_004
+    second: {fileID: 1886820026795636259, guid: 2a1522e7aea58164b8cf8da95d593992, type: 3}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sphere_005/Sphere_005:001:Material_008
+    second: {fileID: -3522955778539423533, guid: 2a1522e7aea58164b8cf8da95d593992, type: 3}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sphere_005/Sphere_005:002:Material_006
+    second: {fileID: -6629797300637803691, guid: 2a1522e7aea58164b8cf8da95d593992, type: 3}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sphere_005/Sphere_005:003:Material_005
+    second: {fileID: -3522955778539423533, guid: 2a1522e7aea58164b8cf8da95d593992, type: 3}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sphere_005/Sphere_005:004:Material_007
+    second: {fileID: -8274133419916619345, guid: 2a1522e7aea58164b8cf8da95d593992, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: f53f5fc499d31e44b9deee84d28a9ee8, type: 3}
+  rootGameObjectId: 
+  rootGameObjectName: 
+  importerVersion: 1
+  streamSettings:
+    normals: 1
+    tangents: 1
+    cameraAspectRatio: 2
+    importVisibility: 1
+    scaleFactor: 1
+    swapHandedness: 1
+    flipFaces: 0
+    interpolateSamples: 1
+    importPointPolygon: 1
+    importLinePolygon: 1
+    importTrianglePolygon: 1
+    importXform: 1
+    importCameras: 1
+    importMeshes: 1
+    importPoints: 0
+    importCurves: 1
+    createCurveRenderers: 0
+  abcStartTime: 0
+  abcEndTime: 16.666666666666664
+  startTime: 0
+  endTime: 16.666666666666664
+  importWarning: 
+  firstImport: 0
+  isHDF5: 0

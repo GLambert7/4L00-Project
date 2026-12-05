@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 61e36bf3aa29bda4281d3ce8671d3e6f
+guid: cb73886f5fb90cd40b69126917cfbc77
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects:
@@ -7,7 +7,7 @@ ScriptedImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Sphere_002/Sphere_014:000:Material_018
-    second: {fileID: 1886820026795636259, guid: f4f6ff5387fc4914b8b32a19489d1c41, type: 3}
+    second: {fileID: 1886820026795636259, guid: a4d01a70e94991146b09ef4470b8bfe1, type: 3}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

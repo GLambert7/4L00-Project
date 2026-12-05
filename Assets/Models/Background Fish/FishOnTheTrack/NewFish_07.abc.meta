@@ -7,7 +7,7 @@ ScriptedImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Sphere_001/Sphere_001:000:Material_021
-    second: {fileID: 1886820026795636259, guid: f4f6ff5387fc4914b8b32a19489d1c41, type: 3}
+    second: {fileID: 1886820026795636259, guid: e2d3e73a0659bf047a25c36ee302fe63, type: 3}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

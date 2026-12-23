@@ -7257,6 +7257,7 @@ GameObject:
   m_Component:
   - component: {fileID: 284766732}
   - component: {fileID: 284766733}
+  - component: {fileID: 284766734}
   m_Layer: 0
   m_Name: GeneratorPoweredObject
   m_TagString: Untagged
@@ -7297,7 +7298,7 @@ MonoBehaviour:
   interactableByPlayer: 0
   interactableRange: 2
   _inputHandler: {fileID: 0}
-  interactionArea: {fileID: 0}
+  interactionArea: {fileID: 284766734}
   PlayerRef: {fileID: 0}
   cantUseSound: {fileID: 0}
   useSound: {fileID: 0}
@@ -7314,6 +7315,27 @@ MonoBehaviour:
   hasInteracted: 0
   objectToActivate: {fileID: 0}
   disableInstead: 1
+--- !u!135 &284766734
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 284766731}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 2
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &320743890
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7441,7 +7463,7 @@ PrefabInstance:
     - target: {fileID: 8942257941115928427, guid: 728a024d06f01aa4bb3176cf215c17cd, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 4493585093827132993, guid: bbd7abc2f025e9e4a97e3677cc864b2d, type: 3}
+      objectReference: {fileID: 8385836491182413749, guid: 28c03d7ad94474c4f9d755c494668c50, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -101,7 +101,7 @@ MonoBehaviour:
     m_Value: 1
   rgbSplit:
     m_OverrideState: 1
-    m_Value: 0.0024
+    m_Value: 0.0006
   color:
     m_OverrideState: 1
     m_Value: {r: 1, g: 1, b: 1, a: 1}
@@ -126,16 +126,16 @@ MonoBehaviour:
   active: 1
   fogColor:
     m_OverrideState: 1
-    m_Value: {r: 0, g: 0.28195485, b: 0.8, a: 1}
+    m_Value: {r: 0, g: 0.49803922, b: 0.6862745, a: 1}
   vision:
     m_OverrideState: 1
-    m_Value: 100
+    m_Value: 220
   absorption:
     m_OverrideState: 1
     m_Value: 0.5
   desaturation:
     m_OverrideState: 1
-    m_Value: 0.2
+    m_Value: 0.1
   redAbsorption:
     m_OverrideState: 1
     m_Value: 0.6
@@ -220,7 +220,7 @@ MonoBehaviour:
     m_Value: 0.11
   threshold:
     m_OverrideState: 1
-    m_Value: 0.082
+    m_Value: 0.092
   scale:
     m_OverrideState: 1
     m_Value: 50
@@ -229,19 +229,19 @@ MonoBehaviour:
     m_Value: 1
   steps:
     m_OverrideState: 1
-    m_Value: 10
+    m_Value: 64
   maxDistance:
     m_OverrideState: 1
-    m_Value: 1000
+    m_Value: 200
   jitter:
     m_OverrideState: 1
-    m_Value: 250
+    m_Value: 100
   blurSamples:
     m_OverrideState: 1
     m_Value: 4
   blurAmount:
     m_OverrideState: 1
-    m_Value: 5.03
+    m_Value: 1
   downsample:
     m_OverrideState: 1
     m_Value: 2

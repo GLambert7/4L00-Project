@@ -1,3 +1,4 @@
+using FMODUnity;
 using UnityEngine;
 
 public class LiftableBlock : BaseInteractable
@@ -17,6 +18,8 @@ public class LiftableBlock : BaseInteractable
     [Tooltip("At what rate does the block drop back down after the hold time is up? (In Seconds)")]
     [SerializeField] private float dropRate = 2f; // The rate at which the block drops back down
 
+    public EventReference liftSound;
+
     // Private Vars
     private float groundHeight;
     private float liftedHeight;
@@ -24,7 +27,7 @@ public class LiftableBlock : BaseInteractable
 
     private float holdTimer = 0f; // Timer to track how long the block has been held
 
-    private bool isLifted = false; // To track if the block is currently lifted
+    public bool IsLifted = false; // To track if the block is currently lifted
 
     private Vector3 targetPos;
 
@@ -48,13 +51,14 @@ public class LiftableBlock : BaseInteractable
         Debug.Log("Interacted with a liftable block!");
         if (interactableByOctopus)
         {
+            RuntimeManager.PlayOneShot(liftSound, transform.position);
             ToggleLift();
         }
     }
 
     public void HandleLifting()
     {
-        if (isLifted)
+        if (IsLifted)
         {
             interactionArea.radius = 0.1f;
             targetHeight = liftedHeight;
@@ -80,7 +84,7 @@ public class LiftableBlock : BaseInteractable
 
     void TickTimer()
     {
-        if (isLifted)
+        if (IsLifted)
         {
             holdTimer += Time.deltaTime;
             if (holdTimer >= holdTime)
@@ -96,6 +100,6 @@ public class LiftableBlock : BaseInteractable
 
     void ToggleLift()
     {
-        isLifted = !isLifted;
+        IsLifted = !IsLifted;
     }
 }

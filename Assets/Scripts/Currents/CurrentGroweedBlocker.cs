@@ -8,6 +8,18 @@ public class CurrentGroweedBlocker : MonoBehaviour
     [SerializeField] private Groweed[] groweeds;
     [Tooltip("Put Breakable block here")]
     [SerializeField] private BreakableBlock breakableBlock;
+    [Tooltip("Put Lift block here")]
+    [SerializeField] private LiftableBlock liftableBlock;
+
+    private enum SecondaryCondition
+    {
+        None,
+        BreakableBlock,
+        LiftableBlock
+    }
+
+    [SerializeField]
+    private SecondaryCondition secondaryCondition;
 
     private void Update()
     {
@@ -24,7 +36,8 @@ public class CurrentGroweedBlocker : MonoBehaviour
             }
         }
         //both conditions must be met to activate the current
-        bool activateCurrent = allWeedsShrunk && breakableBlock.IsBroken;
+        bool activateCurrent = allWeedsShrunk && ((secondaryCondition == SecondaryCondition.BreakableBlock && breakableBlock.IsBroken) ||
+                                                   (secondaryCondition == SecondaryCondition.LiftableBlock && liftableBlock.IsLifted));
 
         foreach (Current obj in currents)
         {

@@ -173,10 +173,12 @@ GameObject:
   - component: {fileID: 2958464964184060006}
   - component: {fileID: 4515247862749909287}
   - component: {fileID: 8790541242892250102}
-  - component: {fileID: 6039243840501105393}
+  - component: {fileID: 1961755493866060128}
+  - component: {fileID: 5965552324156908700}
+  - component: {fileID: 7471532328608290822}
   m_Layer: 7
   m_Name: BigPushBlockIce
-  m_TagString: Untagged
+  m_TagString: MoveBlocks
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -295,7 +297,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 1
+  m_Radius: 1.6
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &8790541242892250102
 MonoBehaviour:
@@ -313,14 +315,21 @@ MonoBehaviour:
   interactableByOctopus: 0
   interactableByEel: 0
   interactableByPlayer: 0
+  interactableRange: 1.6
   _inputHandler: {fileID: 0}
   interactionArea: {fileID: 4515247862749909287}
   PlayerRef: {fileID: 0}
-  cantUseSound: {fileID: 6039243840501105393}
+  cantUseSound: {fileID: 0}
   useSound: {fileID: 0}
   useSoundDolphin: {fileID: 0}
   useSoundOctopus: {fileID: 0}
   useSoundEel: {fileID: 0}
+  dolphinPrefab: {fileID: 0}
+  octopusPrefab: {fileID: 0}
+  eelPrefab: {fileID: 0}
+  dolphinSpawnPoint: {fileID: 0}
+  octopusSpawnPoint: {fileID: 0}
+  eelSpawnPoint: {fileID: 0}
   canInteract: 0
   hasInteracted: 0
   timeToMove: 5
@@ -332,106 +341,103 @@ MonoBehaviour:
   BlockLayer:
     serializedVersion: 2
     m_Bits: 128
+  boxSize: {x: 3, y: 4.5, z: 3}
+  MaxCheckDistance: 4
+  fallCheckDepth: 0.2
   iceBlock: 1
-  rebound: 0
+  rebound: 1
+  bigBlock: 1
   drawBoxCasts: 1
---- !u!82 &6039243840501105393
-AudioSource:
+  northHit: {fileID: 0}
+  southHit: {fileID: 0}
+  eastHit: {fileID: 0}
+  westHit: {fileID: 0}
+  inCurrentMovement: 0
+  currentBreaker: 0
+  displayDuringRun: 0
+--- !u!114 &1961755493866060128
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4350989225026336340}
   m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 58739388cc7b4324cbeb7b9baf25e292, type: 3}
-  m_PlayOnAwake: 0
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 081c14d358752e443b269882e1fdedaf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CompanionLimiter
+  interactableByDolphin: 1
+  interactableByOctopus: 0
+  interactableByEel: 0
+  interactableByPlayer: 0
+  interactableRange: 1.6
+  _inputHandler: {fileID: 0}
+  interactionArea: {fileID: 0}
+  PlayerRef: {fileID: 0}
+  cantUseSound: {fileID: 0}
+  useSound: {fileID: 0}
+  useSoundDolphin: {fileID: 0}
+  useSoundOctopus: {fileID: 0}
+  useSoundEel: {fileID: 0}
+  dolphinPrefab: {fileID: 0}
+  octopusPrefab: {fileID: 0}
+  eelPrefab: {fileID: 0}
+  dolphinSpawnPoint: {fileID: 0}
+  octopusSpawnPoint: {fileID: 0}
+  eelSpawnPoint: {fileID: 0}
+  canInteract: 0
+  hasInteracted: 0
+  limitDolphin: 1
+  limitOctopus: 0
+  limitEel: 0
+--- !u!54 &5965552324156908700
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4350989225026336340}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
     serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
+    m_Bits: 0
+  m_ExcludeLayers:
     serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &7471532328608290822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4350989225026336340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 417438579be3d4446b1090653ed52f77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PushSound
+  pushBlock: {fileID: 8790541242892250102}
+  pushSound:
+    Guid:
+      Data1: 922980955
+      Data2: 1316458155
+      Data3: 941455766
+      Data4: -1604734342
+    Path: event:/SFX2/Pushing Sounds/Push Block
 --- !u!1001 &931260578782101378
 PrefabInstance:
   m_ObjectHideFlags: 0

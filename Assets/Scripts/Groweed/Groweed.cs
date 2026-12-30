@@ -8,11 +8,13 @@ public class Groweed : MonoBehaviour
     [Tooltip("How fast the plant grows/shrinks")]
     [SerializeField] private float growthSpeed = 0.5f;
     [Tooltip("The starting size of the plant")]
-    [SerializeField] private float startingSize = 0.2f;
+    [SerializeField] public float startingSize = 0.2f;
     [Tooltip("The maximum size the plant can grow to")]
-    [SerializeField] private float maxSize = 1f;
+    [SerializeField] public float maxSize = 1f;
     [Tooltip("The layer mask for detecting blocks above the plant")]
     [SerializeField] private LayerMask blockLayer;
+
+    [SerializeField] private bool canHoldBlocks = true;
 
     [Header("Groweed Variants")]
     [Tooltip("Whether the plant can shrink when not receiving light")]
@@ -20,6 +22,8 @@ public class Groweed : MonoBehaviour
 
     // Non-Inspector Vars
     private float currentSize;
+    //makes it so other scripts can see groweed size for the barn puzzle
+    public bool IsShrunk => currentSize <= startingSize;
     private bool receivingLight;
     private Vector3 startingPosition;
     private float originalHeight;
@@ -27,7 +31,7 @@ public class Groweed : MonoBehaviour
     private float growTowards;
     private float growAwayFrom;
 
-    private bool invertGrowth = false;
+    [SerializeField] private bool invertGrowth = false;
 
     private PushBlock liftedBlock;
 
@@ -149,7 +153,7 @@ public class Groweed : MonoBehaviour
         if (liftedBlock != null && !liftedBlock.IsMoving)
         {
             // Prevent the block from falling through the plant
-            liftedBlock.SetBeingLifted(true);
+            //liftedBlock.SetBeingLifted(true);
 
             // Find the top of the plant
             float currentPlantTop = plantRenderer.bounds.max.y;
@@ -164,10 +168,13 @@ public class Groweed : MonoBehaviour
                 float heightAdjustment = currentPlantTop - blockBottom;
 
                 // Place the bottom of the block on top of the plant
-                Vector3 blockPosition = liftedBlock.transform.position;
-                blockPosition.y += heightAdjustment;
+                if (canHoldBlocks)
+                {
+                    Vector3 blockPosition = liftedBlock.transform.position;
+                    blockPosition.y += heightAdjustment;
 
-                liftedBlock.transform.position = blockPosition;
+                    liftedBlock.transform.position = blockPosition;
+                }
             }
         }
 

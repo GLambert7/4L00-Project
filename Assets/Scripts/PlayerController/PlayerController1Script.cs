@@ -35,7 +35,13 @@ public class PlayerController1Script : MonoBehaviour
     [SerializeField] private float _dashMult = 3f;
     [SerializeField] private float _dashDuration = 1f;
     [SerializeField] private float _dashCooldown = 3f;
+    [SerializeField] private bool _canDash = false;
     private float _timeSinceLastDash = 99f;
+
+    [Header("Can Interact Settings")]
+    public bool canUseDolphin = true;
+    public bool canUseOctopus = true;
+    public bool canUseEel = true;
 
 
     [Header("Player Input Handler")]
@@ -209,13 +215,13 @@ public class PlayerController1Script : MonoBehaviour
         Vector3 cameraRight = _mainCam.transform.right;
 
         // Transform the MoveInput to world space and apply the movement speed
-        Vector3 worldInput = ((cameraRight * _inputHandler.MoveInput.x) + (cameraForward * _inputHandler.MoveInput.y)).normalized * _moveSpeed;
+        Vector3 worldInput = ((cameraRight * _inputHandler.MoveInput.x) + (cameraForward * _inputHandler.MoveInput.y)).normalized * _moveSpeed * (_canRun && _inputHandler.RunInput ? _runMultiplier : 1f);
 
         // Determine the acceleration rate based on whether the player is moving or not
         float accelerationRate = Mathf.Abs(_inputHandler.MoveInput.x) > 0.01f ? _acceleration : _deceleration; 
 
         // Check for Dash input, and if it's been long enough since the last dash, or if we are currently in a Dash state. If true, run the dash movement, otherwise run the regular movement code
-        if ((_inputHandler.DashInput && _timeSinceLastDash > _dashCooldown) || _timeSinceLastDash < _dashDuration)
+        if (((_inputHandler.DashInput && _timeSinceLastDash > _dashCooldown) || _timeSinceLastDash < _dashDuration) && _canDash)
         {
             // Reset time since last dash on dash use
             if (_timeSinceLastDash > _dashCooldown) { _timeSinceLastDash = 0f; }
@@ -253,6 +259,29 @@ public class PlayerController1Script : MonoBehaviour
         // Apply the movement to the CharacterController
         _characterController.Move(_currentMovement * Time.deltaTime);
     }
+    #endregion
+
+    #region Interaction Methods
+
+    public void interactToggle(int whoToggles)
+    {
+        if (whoToggles == 0)
+        {
+            Debug.Log("Dolphin Accessibility Changed");
+            canUseDolphin = !canUseDolphin;
+        }
+        else if (whoToggles == 1)
+        {
+            Debug.Log("Octopus Accessibility Changed");
+            canUseOctopus = !canUseOctopus;
+        }
+        else if (whoToggles == 2)
+        {
+            Debug.Log("Eel Accessibility Changed");
+            canUseEel = !canUseEel;
+        }
+    }
+
     #endregion
 
 }
